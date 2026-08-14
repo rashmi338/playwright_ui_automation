@@ -21,7 +21,7 @@ def test_successfull_login(page):
     )
 
 def test_invalid_login(page, username, password, expected_message):
-    page.goto("https://the-internet.herokuapp.com/login", wait_until="domcontentloaded")
+    page.goto("/login", wait_until="domcontentloaded")
     loginpage = LoginPage(page)
     loginpage.login(username, password)
     expect(loginpage.get_flash_message()).to_contain_text(expected_message)
