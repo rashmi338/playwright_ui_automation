@@ -1,0 +1,46 @@
+<html>
+<head>
+<title>test_E2E_flow.py</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+test_E2E_flow.py</font>
+</center></td></tr></table>
+<pre><span class="s0">from </span><span class="s1">playwright</span><span class="s2">.</span><span class="s1">sync_api </span><span class="s0">import </span><span class="s1">sync_playwright</span><span class="s2">, </span><span class="s1">expect</span>
+
+<span class="s0">from </span><span class="s1">pages</span><span class="s2">.</span><span class="s1">login </span><span class="s0">import </span><span class="s1">LoginPage</span>
+
+<span class="s0">import </span><span class="s1">pytest</span>
+
+<span class="s0">def </span><span class="s1">test_successfull_login</span><span class="s2">(</span><span class="s1">page</span><span class="s2">):</span>
+    <span class="s1">page</span><span class="s2">.</span><span class="s1">goto</span><span class="s2">(</span><span class="s3">&quot;https://the-internet.herokuapp.com/login&quot;</span><span class="s2">, </span><span class="s1">wait_until</span><span class="s2">=</span><span class="s3">&quot;domcontentloaded&quot;</span><span class="s2">)</span>
+    <span class="s1">loginpage </span><span class="s2">= </span><span class="s1">LoginPage</span><span class="s2">(</span><span class="s1">page</span><span class="s2">)</span>
+    <span class="s1">loginpage</span><span class="s2">.</span><span class="s1">login</span><span class="s2">(</span><span class="s3">&quot;tomsmith&quot;</span><span class="s2">, </span><span class="s3">&quot;SuperSecretPassword!&quot;</span><span class="s2">)</span>
+    <span class="s1">expect</span><span class="s2">(</span><span class="s1">loginpage</span><span class="s2">.</span><span class="s1">get_flash_message</span><span class="s2">()).</span><span class="s1">to_contain_text</span><span class="s2">(</span><span class="s3">&quot;You logged into a secure area!&quot;</span><span class="s2">)</span>
+
+<span class="s2">@</span><span class="s1">pytest</span><span class="s2">.</span><span class="s1">mark</span><span class="s2">.</span><span class="s1">parametrize</span><span class="s2">(</span>
+        <span class="s3">&quot;username, password, expected_message&quot;</span><span class="s2">,</span>
+        <span class="s2">[</span>
+            <span class="s2">(</span><span class="s3">&quot;tomsmith&quot;</span><span class="s2">, </span><span class="s3">&quot;WrongPassword!&quot;</span><span class="s2">, </span><span class="s3">&quot;Your password is invalid!&quot;</span><span class="s2">),</span>
+            <span class="s2">(</span><span class="s3">&quot;tomsmith&quot;</span><span class="s2">, </span><span class="s3">&quot;123456&quot;</span><span class="s2">,</span><span class="s3">&quot;Your password is invalid!&quot;</span><span class="s2">),</span>
+            <span class="s2">(</span><span class="s3">&quot;tomsmith&quot;</span><span class="s2">, </span><span class="s3">&quot;password&quot;</span><span class="s2">, </span><span class="s3">&quot;Your password is invalid!&quot;</span><span class="s2">),</span>
+            <span class="s2">(</span><span class="s3">&quot;tomsmith&quot;</span><span class="s2">, </span><span class="s3">&quot;Playwright123&quot;</span><span class="s2">, </span><span class="s3">&quot;Your password is invalid!&quot;</span><span class="s2">),</span>
+        <span class="s2">]</span>
+    <span class="s2">)</span>
+
+<span class="s0">def </span><span class="s1">test_invalid_login</span><span class="s2">(</span><span class="s1">page</span><span class="s2">, </span><span class="s1">username</span><span class="s2">, </span><span class="s1">password</span><span class="s2">, </span><span class="s1">expected_message</span><span class="s2">):</span>
+    <span class="s1">page</span><span class="s2">.</span><span class="s1">goto</span><span class="s2">(</span><span class="s3">&quot;https://the-internet.herokuapp.com/login&quot;</span><span class="s2">, </span><span class="s1">wait_until</span><span class="s2">=</span><span class="s3">&quot;domcontentloaded&quot;</span><span class="s2">)</span>
+    <span class="s1">loginpage </span><span class="s2">= </span><span class="s1">LoginPage</span><span class="s2">(</span><span class="s1">page</span><span class="s2">)</span>
+    <span class="s1">loginpage</span><span class="s2">.</span><span class="s1">login</span><span class="s2">(</span><span class="s1">username</span><span class="s2">, </span><span class="s1">password</span><span class="s2">)</span>
+    <span class="s1">expect</span><span class="s2">(</span><span class="s1">loginpage</span><span class="s2">.</span><span class="s1">get_flash_message</span><span class="s2">()).</span><span class="s1">to_contain_text</span><span class="s2">(</span><span class="s1">expected_message</span><span class="s2">)</span></pre>
+</body>
+</html>
